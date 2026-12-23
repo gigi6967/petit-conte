@@ -34,3 +34,4 @@ button:disabled{cursor:default;opacity:.55}nav{display:flex;gap:10px;align-items
 /* Téléphone en « Version ordinateur » : on agrandit tout */
 @media (max-device-width:600px) and (min-width:800px) and (orientation:portrait){
 html{font-size:38px}body{font-size:40px}.vignette{width:60%}.panpan svg{width:150px;height:auto}}
+.date{flex-wrap:nowrap;gap:3px;align-items:center}.date button{flex:1;min-width:0;max-width:48px;padding:7px 0}

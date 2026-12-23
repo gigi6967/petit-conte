@@ -27,9 +27,9 @@ const bloque=i=>pages[i].k==='jeu'&&!S.fait[pages[i].id];
 function gagne(id,box,msg,pan){S.fait[id]=1;garde();if(msg)el('p','msg',msg,box);dit(box,pan||'Bravo ! Tourne la page.','amour');bouton(box,'Continuer',()=>va(S.p+1));barre()}
 
 function quiz(box,q,id,suite){el('h2',null,q.q,box);const z=el('div','choix',null,box),retour=el('p','msg',null,box);
- const fin=()=>{[...z.children].forEach((b,i)=>{b.disabled=true;if(q.o[i][1])b.className='ok'});retour.remove();suite?suite():gagne(id,box,q.win,q.panpan)};
- q.o.map((o,i)=>[o,Math.random()]).sort((a,b)=>a[1]-b[1]);
- q.o.forEach(o=>bouton(z,o[0],b=>{if(o[1])return fin();b.className='';void b.offsetWidth;b.className='non';retour.textContent=q.bad;dit(box,'Oups. Même moi je le savais.','oups')}));
+ const fin=()=>{[...z.children].forEach((b,i)=>{b.disabled=true;if(ordre[i][1])b.className='ok'});retour.remove();suite?suite():gagne(id,box,q.win,q.panpan)};
+ const ordre=[...q.o].sort(()=>Math.random()-.5);
+ ordre.forEach(o=>bouton(z,o[0],b=>{if(o[1])return fin();b.className='';void b.offsetWidth;b.className='non';retour.textContent=q.bad;dit(box,'Oups. Même moi je le savais.','oups')}));
  if(S.fait[id])fin();else if(q.h)bouton(box,'Un indice ?',b=>b.textContent=q.h)}
 
 const OBJETS=[['🪢','Élastique'],['🧥','Pull'],['🍫','Chocolat'],['🧣','Plaid']];
@@ -45,7 +45,7 @@ const JEUX={
  trois(box,c,id){el('h2',null,c.q,box);const z=el('div','choix',null,box),m=el('p','msg',null,box);let fini=false;
   const verifie=()=>{if(!fini&&S.trois.length===3){fini=true;gagne(id,box,c.fin,'Trois sur trois. Un câlin pour moi aussi ?')}};
   c.trois.forEach((t,i)=>{const b=bouton(z,t[0],()=>{m.textContent=t[1];if(!S.trois.includes(i)){S.trois.push(i);garde()}b.className='ok';b.textContent='✓ '+t[0];verifie()});if(S.trois.includes(i)){b.className='ok';b.textContent='✓ '+t[0]}});verifie()},
- date(box,c,id){el('h2',null,c.q,box);const z=el('div','ligne',null,box),v=S.fait[id]?[...c.reponse].map(Number):Array(8).fill(0);
+ date(box,c,id){el('h2',null,c.q,box);const z=el('div','ligne date',null,box),v=S.fait[id]?[...c.reponse].map(Number):Array(8).fill(0);
   v.forEach((n,i)=>{bouton(z,n,b=>{v[i]=(v[i]+1)%10;b.textContent=v[i]}).disabled=!!S.fait[id];if(i===1||i===3)el('span',null,'/',z)});
   if(S.fait[id])return gagne(id,box);
   el('p','msg','Touche chaque case pour changer le chiffre.',box);
